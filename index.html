@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KusinaCard – Heritage Recipes of Pangasinan</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+
+<style>
+* {margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Poppins",sans-serif;
+  background:#141414;
+  color:#fff;
+  overflow-x:hidden;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 5%;
+  background:#000;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+header li {list-style:none;}
+header a {
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  transition: color 0.3s ease;
+}
+header a:hover {color:#e50914;}
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;
+  color:#e50914;
+  letter-spacing:2px;
+}
+.hero{
+  background-size:cover;
+  background-position:center;
+  height:65vh;
+  display:flex;
+  align-items:flex-end;
+  box-shadow:inset 0 -100px 100px rgba(0,0,0,0.9);
+  position:relative;
+  transition: background-image 1s ease-in-out;
+}
+.hero::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to top,#141414 10%,transparent 70%);
+}
+.hero-content{
+  position:relative;
+  padding:60px 5%;
+  z-index:2;
+  max-width:900px;
+}
+.hero-content h1{
+  font-size:48px;
+  font-weight:800;
+  line-height:1.2;
+}
+.hero-content p{
+  color:#ddd;
+  max-width:600px;
+  margin:10px 0 20px;
+  font-size:16px;
+}
+.btn{
+  background:#e50914;
+  color:#fff;
+  padding:12px 24px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  font-weight:600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:hover{background:#b00610; transform: translateY(-2px);}
+.row{margin:40px 5%;}
+.row h2{margin-bottom:15px;font-size:24px;}
+.scroll-row{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  padding-bottom:10px;
+  scroll-snap-type: x mandatory;
+}
+.scroll-row::-webkit-scrollbar{height:8px;}
+.scroll-row::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:10px;}
+.card{
+  background:#1a1a1a;
+  border-radius:12px;
+  overflow:hidden;
+  min-width:220px;
+  flex:0 0 auto;
+  transition:transform .3s ease;
+  cursor:pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.35);
+  scroll-snap-align: start;
+}
+.card:hover{transform:scale(1.08);}
+.poster{
+  height:150px;
+  background-size:cover;
+  background-position:center;
+}
+.card-content{padding:12px;}
+.card-content h3{font-size:16px;margin-bottom:6px;}
+.card-content p{font-size:14px;color:#bbb;}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.95);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:200;
+  padding: 20px;
+}
+.modal-content{
+  background:#1f1f1f;
+  padding:25px;
+  border-radius:14px;
+  max-width:520px;
+  width:95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+.modal-content img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:12px;
+}
+.modal-content h2{margin-bottom:12px; font-size:22px;}
+.close{
+  float:right;
+  cursor:pointer;
+  color:#e50914;
+  font-weight:bold;
+  font-size:28px;
+}
+.game-info {
+  margin: 15px 0;
+  padding: 12px;
+  background: #2a2a2a;
+  border-radius: 10px;
+}
+.game-info h3 {
+  color: #ffcc00;
+  margin-bottom: 6px;
+  font-size:16px;
+}
+.game-info p {
+  font-size: 14px;
+  color: #ddd;
+  line-height:1.4;
+}
+
+/* ====== Responsive Design for All Devices ====== */
+@media (max-width: 1200px) {
+  .hero-content h1 {font-size:44px;}
+  .poster{height:145px;}
+}
+@media (max-width: 1024px) {
+  .hero-content h1 {font-size:42px;}
+  .poster{height:140px;}
+}
+@media (max-width: 900px) {
+  .hero-content h1 {font-size:38px;}
+  .hero-content p {font-size:15px;}
+  .card {min-width:200px;}
+}
+@media (max-width: 768px) {
+  header {padding: 15px 3%;}
+  .hero {height:50vh;}
+  .hero-content {padding: 30px 3%;}
+  .hero-content h1 {font-size:36px;}
+  .hero-content p {font-size:14px;}
+  .row {margin:30px 3%;}
+  .card {min-width:180px;}
+  .modal-content {padding:20px;}
+}
+@media (max-width: 576px) {
+  .hero-content h1 {font-size:32px;}
+  .hero-content p {font-size:14px;}
+  .btn {padding:8px 16px;font-size:14px;}
+  .row {margin:25px 3%;}
+  .card {min-width:160px;}
+  .poster {height:130px;}
+  .card-content h3 {font-size:15px;}
+  .card-content p {font-size:13px;}
+  .modal-content h2 {font-size:20px;}
+}
+@media (max-width: 480px) {
+  .hero-content h1 {font-size:28px;}
+  .hero-content p {font-size:13px;}
+  .btn {padding:8px 14px;font-size:13px;}
+  .row {margin:20px 3%;}
+  .card {min-width:150px;}
+  .poster {height:120px;}
+  .card-content h3 {font-size:14px;}
+  .card-content p {font-size:12px;}
+  .modal-content h2 {font-size:18px;}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KUSINACARD</div>
+  <li><a href="#about" style="color:#fff; text-decoration:none;">About</a></li>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Heritage Flavors of Pangasinan</h1>
+    <p>Cook, play, and celebrate culture — discover fun games for every traditional recipe!</p>
+    <button class="btn" onclick="scrollToRecipes()">Explore Games</button>
+  </div>
+</section>
+
+<!-- =============== Recipe Rows =============== -->
+<section id="recipes"></section>
+
+<!-- =============== Modal =============== -->
+<div class="modal" id="recipeModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="recipeImg" src="">
+    <h2 id="recipeTitle"></h2>
+    <p id="recipeDesc"></p>
+    
+    <div class="game-info">
+      <h3>Game Features</h3>
+      <p id="gameFeatures"></p>
+    </div>
+    
+    <br>
+    <a id="gameLink" href="#" target="_blank" class="btn">Play Game Now</a>
+  </div>
+</div>
+
+<!-- =============== About Section =============== -->
+<section id="about" style="padding:40px 40px; background:#1a1a1a; color:#fff;">
+  <div style="max-width:900px; margin:0 auto;">
+    <h2 style="font-size:36px; margin-bottom:20px; text-align:center;">About KusinaCard</h2>
+    <div style="max-height:300px; overflow-y:auto; padding-right:10px; line-height:1.6; color:#ddd;">
+     <p>
+  KusinaCard is a digital platform celebrating the heritage flavors of Pangasinan.
+  Explore traditional recipes, learn about local dishes, and play interactive games 
+  to test your knowledge. Our goal is to connect food lovers with culture, one dish at a time.
+</p>
+<p>
+  Each recipe includes rich history, ingredients, and a fun game to test your knowledge 
+  of Pangasinan cuisine. Engage with the community and enjoy learning through play.
+</p>
+<p>
+  This platform is perfect for students, food enthusiasts, and cultural explorers. 
+  Enjoy learning, cooking, and playing — all while celebrating the rich culinary heritage of Pangasinan!
+</p>
+<p style="margin-top:20px; font-style:italic; color:#ccc;">
+  From PHINMA University of Pangasinan, BSHM3-07 Research
+</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const recipes = [
+  {
+    name:"Pigar-Pigar", 
+    img:"games/img/pigar-pigar.png", 
+    desc:"Dagupan's iconic street dish — fried carabao beef with cabbage and onions.", 
+    game:"http://kusinacard.42web.io/games/pigar-pigar.php",
+    features: "Memory matching game - Match ingredients to make perfect Pigar-Pigar!"
+  },
+  {
+    name:"Paksiw na Bangus", 
+    img:"games/img/Paksiw na Bangus.png", 
+    desc:"Bangus simmered in vinegar and garlic, a Lingayen classic.", 
+    game:"http://kusinacard.42web.io/games/paksiw.php",
+    features: "Quiz game - Test your knowledge about this classic Pangasinan dish!"
+  },
+  {
+    name:"Tupig", 
+    img:"games/img/tupig.png", 
+    desc:"Sweet grilled rice delicacy wrapped in banana leaves.", 
+    game:"http://kusinacard.42web.io/games/tupig.php",
+    features: "Cooking simulation - Follow steps to make delicious Tupig!"
+  },
+  {
+    name:"Kaleskes", 
+    img:"games/img/Kaleskes.png", 
+    desc:"Spicy beef offal soup loved by Dagupan locals.", 
+    game:"http://kusinacard.42web.io/games/kaleskes.php",
+    features: "Word scramble - Unscramble words related to Kaleskes!"
+  },
+  {
+    name:"Binungey", 
+    img:"games/img/Binungey.png", 
+    desc:"Sticky rice cooked inside bamboo — Bolinao's pride.", 
+    game:"http://kusinacard.42web.io/games/binungey.php",
+    features: "Trivia challenge - Test your knowledge about this unique delicacy!"
+  },
+  {
+    name:"Longganisa Alaminos", 
+    img:"games/img/Longganisa Alaminos.png", 
+    desc:"Distinct orange sausages tied with toothpicks from Alaminos.", 
+    game:"http://kusinacard.42web.io/games/longganisa.php",
+    features: "Sorting game - Arrange steps to make authentic Longganisa Alaminos!"
+  },
+  {
+    name:"Inlubi", 
+    img:"games/img/Inlubi.png", 
+    desc:"Black rice dessert made with coconut milk and sugar.", 
+    game:"http://kusinacard.42web.io/games/inlubi.php",
+    features: "Puzzle game - Solve the puzzle to reveal delicious Inlubi!"
+  },
+  {
+    name:"Bagoong Isda", 
+    img:"games/img/Bagoong Isda.png", 
+    desc:"Salt-fermented fish condiment — a Pangasinan specialty.", 
+    game:"http://kusinacard.42web.io/games/bagoong.php",
+    features: "Memory game - Match fish and ingredients with increasing difficulty!"
+  },
+  {
+    name:"Putong Calasiao", 
+    img:"games/img/Putong Calasiao.png", 
+    desc:"Mini steamed rice cakes from Calasiao.", 
+    game:"http://kusinacard.42web.io/games/puto.php",
+    features: "Counting game - Count the rice cakes as quickly as you can!"
+  },
+  {
+    name:"Bangus Sisig", 
+    img:"games/img/Bangus Sisig.png", 
+    desc:"Sizzling chopped milkfish with calamansi and chili.", 
+    game:"http://kusinacard.42web.io/games/sisig.php",
+    features: "Sequence game - Memorize and repeat cooking sequences!"
+  },
+  {
+    name:"Sinantolan", 
+    img:"games/img/Sinantolan.png", 
+    desc:"Santol fruit cooked with coconut milk.", 
+    game:"http://kusinacard.42web.io/games/sinantolan.php",
+    features: "Word search - Find words related to Sinantolan!"
+  },
+  {
+    name:"Pinakbet", 
+    img:"games/img/Pinakbet.png", 
+    desc:"Mixed local vegetables sautéed with bagoong.", 
+    game:"http://kusinacard.42web.io/games/pinakbet.php",
+    features: "Matching pairs - Match vegetables and ingredients used in Pinakbet!"
+  },
+  {
+    name:"Dinengdeng", 
+    img:"games/img/Dinengdeng.png", 
+    desc:"Vegetable stew with fried fish.", 
+    game:"http://kusinacard.42web.io/games/dinengdeng.php",
+    features: "Cooking timer - Add ingredients at the right time for perfect Dinengdeng!"
+  },
+  {
+    name:"Kalamay", 
+    img:"games/img/Kalamay.png", 
+    desc:"Sticky sweet delicacy made from glutinous rice.", 
+    game:"http://kusinacard.42web.io/games/kalamay.php",
+    features: "Slider puzzle - Slide pieces to reconstruct the Kalamay image!"
+  },
+  {
+    name:"Patupat", 
+    img:"games/img/Patupat.png", 
+    desc:"Diamond-shaped rice treat wrapped in leaves.", 
+    game:"http://kusinacard.42web.io/games/patupat.php",
+    features: "Pattern matching - Recreate traditional weaving patterns!"
+  },
+  {
+    name:"Pansit Cabagan (Pangasinan Style)", 
+    img:"games/img/Pansit Cabagan.png", 
+    desc:"A flavorful noodle dish with mixed vegetables, eggs, and pork — a local favorite version found in Pangasinan fiestas.", 
+    game:"http://kusinacard.42web.io/games/pansit-cabagan.php",
+    features: "Cooking simulation - Drag and drop ingredients in correct order!"
+  }
+];
+
+
+function renderRecipes(){
+  const container=document.getElementById('recipes');
+  container.innerHTML='';
+  let rowHTML=`<div class="row"><h2>Heritage Recipe Games</h2><div class="scroll-row">`;
+  recipes.forEach((r,i)=>{
+    rowHTML+=`
+      <div class="card" onclick="openModal(${i})">
+        <div class="poster" style="background-image:url('${r.img}')"></div>
+        <div class="card-content">
+          <h3>${r.name}</h3>
+          <p>${r.desc.substring(0,50)}...</p>
+        </div>
+      </div>`;
+  });
+  rowHTML+=`</div></div>`;
+  container.innerHTML=rowHTML;
+}
+renderRecipes();
+
+function scrollToRecipes(){document.getElementById('recipes').scrollIntoView({behavior:"smooth"});}
+function openModal(i){
+  const r=recipes[i];
+  document.getElementById('recipeImg').src=r.img;
+  document.getElementById('recipeTitle').textContent=r.name;
+  document.getElementById('recipeDesc').textContent=r.desc;
+  document.getElementById('gameLink').href=r.game;
+  document.getElementById('gameFeatures').textContent = r.features;
+  document.getElementById('recipeModal').style.display='flex';
+}
+function closeModal(){document.getElementById('recipeModal').style.display='none';}
+
+// ====== HERO CAROUSEL BACKGROUND ======
+const hero = document.querySelector('.hero');
+const heroImages = [
+  'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+  'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+  'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+  'https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+  'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'
+];
+let currentHero = 0;
+
+function changeHeroBackground(){
+  hero.style.backgroundImage = `url('${heroImages[currentHero]}')`;
+  currentHero = (currentHero + 1) % heroImages.length;
+}
+// Initial
+changeHeroBackground();
+// Change every 4 seconds
+setInterval(changeHeroBackground, 4000);
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+  const modal = document.getElementById('recipeModal');
+  if (event.target == modal) {
+    closeModal();
+  }
+}
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeModal();
+  }
+});
+</script>
+</body>
+</html>
